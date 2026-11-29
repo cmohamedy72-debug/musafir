@@ -57,7 +57,7 @@ nav a{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-decorati
 @media (max-width:640px){nav a:not(.cart){display:none}.menu-btn{display:inline-flex}nav .cart{font-size:13px}}
 
 /* Accueil */
-.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.hero{padding:56px 20px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
 .kicker{display:inline-block;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .hero h1{font-size:clamp(44px,6.5vw,76px)}
 .hero h1 em{color:var(--gold);font-style:normal}
@@ -200,6 +200,23 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
 .pcard .btn{margin-top:auto;text-align:center;box-shadow:3px 3px 0 var(--ink)}
 .pcard .note-img{font-size:11px;color:var(--mute);margin:-8px 0 12px}
 @media (max-width:820px){.cards{grid-template-columns:1fr}}
+
+/* refonte (maquette du 29/11/2026) */
+.annonce{background:var(--ink);color:var(--sand);text-align:center;font-size:12.5px;letter-spacing:1.5px;font-weight:700;padding:9px 12px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}.chips span{background:var(--paper);border:1px solid var(--sand2);border-radius:99px;padding:6px 13px;font-weight:700;font-size:13.5px}
+.visual.has-photo{background:#120d08}.visual.has-photo img{width:100%;height:100%;object-fit:cover}
+.affiches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.affiches img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:0 10px 30px #2b1d1433}
+@media (max-width:760px){.affiches{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.affiches img{scroll-snap-align:start}}
+.usage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.usage div{background:var(--paper);border:1px solid var(--sand2);border-radius:20px;padding:20px}
+.usage b{display:flex;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--sand);align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;margin-bottom:10px}
+.usage h3{font-size:22px}.usage p{margin:4px 0 0;color:var(--brown);font-size:15px}
+@media (max-width:760px){.usage{grid-template-columns:1fr}}
+.offer{position:relative}.offer .badge{position:absolute;top:-13px;right:18px;background:var(--gold);color:#fff;font-weight:700;font-size:12px;letter-spacing:1px;border-radius:99px;padding:5px 12px}
+.acces{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;display:block;text-align:center;background:var(--ink);color:var(--sand);text-decoration:none;font-weight:700;border-radius:16px;padding:16px;box-shadow:0 10px 30px #2b1d1455}
+@media (min-width:900px){.acces{left:auto;right:28px;width:300px}}
+footer{padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -251,10 +268,11 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
   <div class="wrap hero">
     <div>
       <span class="kicker">Tapis de prière du voyageur</span>
-      <h1>Priez où vous <span class="sticker">êtes.</span></h1>
-      <p class="lead">Un tapis de prière fin, roulé dans une pochette qui s'accroche à votre sac, à votre ceinture ou à vos clés. Au bureau, en voyage, à la salle : la prière a sa place partout.</p>
+      <h1>Votre prière, <span class="sticker">toujours sur vous.</span></h1>
+      <p class="lead">Un tapis de prière fin, roulé dans une pochette qui s'accroche à votre sac, à votre ceinture ou à vos clés. Au bureau, en voyage, à la salle : l'heure de la prière ne vous prend plus de court.</p>
+      <div class="chips"><span>≈ 91 g</span><span>Roulé 17,5 cm</span><span>Déplié 65 × 110 cm</span><span>Mousqueton</span></div>
       <div class="btns">
-        <a class="btn" href="#offres">Voir les offres</a>
+        <a class="btn" href="#offres">Choisir mon pack · dès 15,90 €</a>
         <a class="btn ghost" href="#attente">Être prévenu du lancement</a>
       </div>
       <div class="trust">
@@ -263,10 +281,9 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
         <span>Livraison en France métropolitaine</span>
       </div>
     </div>
-    <div class="visual has-img">
+    <div class="visual has-photo">
       <span class="tag">Illustration</span>
-      <img src="photos/tapis-arrondi.jpg" alt="Tapis de prière Musâfir beige déplié, avec son rabat à pressions, son logo et son mousqueton (illustration)" width="1904" height="1280" fetchpriority="high">
-      <div class="ph">Illustration · photos réelles à la réception du stock</div>
+      <img src="photos/hero-pochette.jpg" alt="Pochette Musâfir beige avec son mousqueton, posée sur une pierre (illustration)" width="900" height="1600" fetchpriority="high">
     </div>
   </div>
 </main>
@@ -302,21 +319,30 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
 <section id="en-images" style="padding-top:0">
   <div class="wrap">
     <span class="kick">En images</span>
-    <h2 class="sec-title">Le tapis, en quatre images</h2>
-    <div class="galerie">
-      <img src="photos/info-tapis.jpg" alt="Tapis Musâfir déplié 65 × 110 cm et sa pochette roulée de 17,5 cm, environ 91 g (illustration)" loading="lazy">
-      <img src="photos/info-pantalon.jpg" alt="Tapis Musâfir roulé, accroché à la ceinture par le mousqueton (illustration)" loading="lazy">
-      <img src="photos/info-sac-a-dos.jpg" alt="Tapis Musâfir roulé, accroché à un sac à dos (illustration)" loading="lazy">
-      <img src="photos/info-tote.jpg" alt="Tapis Musâfir roulé, accroché à un tote bag, sortie mi-décembre (illustration)" loading="lazy">
+    <h2 class="sec-title">Il vous accompagne <em>partout</em></h2>
+    <div class="affiches">
+      <img src="photos/affiches/affiche-01-quai.jpg" alt="Pochette Musâfir accrochée à la ceinture sur un quai de gare (illustration)" loading="lazy">
+      <img src="photos/affiches/affiche-04-aeroport-nuit.jpg" alt="Pochette Musâfir sur un sac à dos à l'aéroport (illustration)" loading="lazy">
+      <img src="photos/affiches/affiche-06-au-travail.jpg" alt="Pochette Musâfir accrochée à un pantalon dans un ascenseur (illustration)" loading="lazy">
+      <img src="photos/affiches/affiche-03-train.jpg" alt="Pochette Musâfir sur un sac dans le train (illustration)" loading="lazy">
+      <img src="photos/affiches/affiche-07-paris.jpg" alt="Deux voyageurs à la tour Eiffel avec la pochette Musâfir (illustration, visages floutés)" loading="lazy">
+      <img src="photos/affiches/affiche-05-partout.jpg" alt="Voyageurs de dos sur une piste, pochette Musâfir au sac (illustration)" loading="lazy">
     </div>
-    <p class="note">Illustrations · photos réelles à la réception du stock</p>
+    <p class="note">Visuels d'illustration · photos réelles à la réception du stock</p>
   </div>
 </section>
-<style>
-.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.galerie img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block}
-@media (max-width:640px){.galerie{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.galerie img{scroll-snap-align:start}}
-</style>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">Simple à utiliser</span>
+    <h2 class="sec-title">Vous décrochez, vous déroulez, <em>vous priez</em></h2>
+    <div class="usage">
+      <div><b>1</b><h3>Décrochez</h3><p>Le mousqueton se détache de votre sac ou de votre ceinture.</p></div>
+      <div><b>2</b><h3>Déroulez</h3><p>Ouvrez les 2 boutons pression : 65 × 110 cm, haut arrondi.</p></div>
+      <div><b>3</b><h3>Priez, rangez</h3><p>Il se roule et retourne dans sa pochette, prêt pour la prochaine prière.</p></div>
+    </div>
+  </div>
+</section>
 
 <section id="cartes">
   <div class="wrap">
@@ -364,19 +390,20 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
         <ul><li>Tapis Musâfir 65 × 110 cm</li><li>Pochette et mousqueton</li></ul>
         <a class="btn ghost" href="#attente">Être prévenu du lancement</a>
       </div>
-      <div class="offer best">
+      <div class="offer">
         <small>Le duo</small>
         <div class="price">34,90 €</div>
-        <div class="per">soit 17,45 € l'unité</div>
+        <div class="per">soit 17,45 € le tapis · livraison comprise</div>
         <ul><li>Deux tapis</li><li>Un pour vous, un à offrir</li></ul>
-        <a class="btn" href="#attente">Être prévenu du lancement</a>
+        <a class="btn ghost" href="#attente">Être prévenu du lancement</a>
       </div>
-      <div class="offer">
+      <div class="offer best">
+        <span class="badge">MEILLEUR PRIX</span>
         <small>Le trio</small>
         <div class="price">42 €</div>
-        <div class="per">livraison offerte</div>
+        <div class="per">soit 14 € le tapis · livraison offerte</div>
         <ul><li>Trois tapis</li><li>Livraison offerte</li></ul>
-        <a class="btn ghost" href="#attente">Être prévenu du lancement</a>
+        <a class="btn" href="#attente">Être prévenu du lancement</a>
       </div>
     </div>
     <p class="note">Les ventes ouvrent à la mi-décembre : inscrivez-vous pour être prévenu en premier. Livraison en France métropolitaine ; le délai exact est indiqué avant le paiement.</p>
@@ -541,5 +568,6 @@ f.addEventListener('submit',async ev=>{
 });
 })();
 </script>
+<a class="acces" href="#attente">Accès anticipé · dès 15,90 €</a>
 </body>
 </html>
