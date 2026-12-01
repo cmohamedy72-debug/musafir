@@ -8,6 +8,10 @@ const json = (body, status = 200) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Une seule adresse pour Google : www.musafirofficiel.com et http:// renvoient vers https://musafirofficiel.com (301).
+    if (url.hostname.startsWith('www.') || url.protocol === 'http:') {
+      return Response.redirect('https://musafirofficiel.com' + url.pathname + url.search, 301);
+    }
     if (url.pathname !== '/api/attente') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return json({ ok: false }, 405);
 
