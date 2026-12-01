@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://musafirofficiel.com/</loc><lastmod>2026-11-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://musafirofficiel.com/</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://musafirofficiel.com/photos/hero-pochette.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/tapis-deplie.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/pochette-main.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/pochette-sac-a-dos.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/pochette-pantalon.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/pochette-tote.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/tapis-arrondi.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/carte-sahara.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/carte-duo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://musafirofficiel.com/photos/carte-trio.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://musafirofficiel.com/cgv.html</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://musafirofficiel.com/mentions-legales.html</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://musafirofficiel.com/confidentialite.html</loc><lastmod>2026-11-28</lastmod></url>
