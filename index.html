@@ -211,6 +211,15 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
 .zones video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .zones .voile{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 45%,rgba(255,236,200,.18),transparent 60%),linear-gradient(180deg,rgba(20,10,4,0) 55%,rgba(20,10,4,.35))}
 .zones .sable{position:absolute;inset:0;z-index:1;background:radial-gradient(1.5px 1.5px at 20% 70%,rgba(255,235,200,.85),transparent),radial-gradient(1px 1px at 60% 80%,rgba(255,235,200,.75),transparent),radial-gradient(1.5px 1.5px at 85% 65%,rgba(255,235,200,.65),transparent),radial-gradient(1px 1px at 40% 88%,rgba(255,235,200,.75),transparent);background-size:120px 90px;animation:sable 7s linear infinite;opacity:.8}
+.zones>div.sh img.roule{top:17%;height:76%}
+.zones>div.sh img.deplie{top:18%;max-height:74%;width:78%}
+.zones .mode,.zones .soon{z-index:3}
+.zones video{pointer-events:none}
+.zones video::-webkit-media-controls,.zones video::-webkit-media-controls-start-playback-button,.zones video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+.zones>div.sh{background-size:cover;background-position:center}
+.zones video.arret{display:none}
+.zones>div.sh.fixe{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{background-size:110%}to{background-size:135%}}
 @keyframes sable{to{background-position:240px -30px}}
 .zones>div.sh img{mix-blend-mode:normal;z-index:2}
 .zones>div.sh img.roule{filter:drop-shadow(0 6px 8px rgba(60,25,5,.25))}
@@ -374,7 +383,7 @@ footer{padding-bottom:96px}
     <h2 class="sec-title">Choisissez votre tapis</h2>
     <div class="cards">
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Une pochette Musâfir (illustration)"><div class="sh"><video autoplay muted loop playsinline preload="metadata" poster="photos/sahara/coucher.jpg" style="object-position:50% 50%;transform:scale(1.4) translateX(-13%)" aria-hidden="true"><source src="photos/sahara/coucher.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <div class="zones" role="img" aria-label="Une pochette Musâfir (illustration)"><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/coucher.jpg" style="object-position:50% 50%;transform:scale(1.4) translateX(-13%)" aria-hidden="true"><source src="photos/sahara/coucher.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
         <p class="note-img">Illustration · photos réelles à la réception du stock</p>
         <h3>Musâfir Sahara</h3>
         <p>Le sable du désert, pour prier où que vous soyez.</p>
@@ -382,7 +391,7 @@ footer{padding-bottom:96px}
         <a class="btn" href="#attente">Être prévenu du lancement</a>
       </article>
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Deux pochettes Musâfir (illustration)"><div class="sh"><video autoplay muted loop playsinline preload="metadata" poster="photos/sahara/oasis.jpg" style="object-position:72% 50%" aria-hidden="true"><source src="photos/sahara/oasis.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="metadata" poster="photos/sahara/dunes.jpg" style="object-position:58% 50%" aria-hidden="true"><source src="photos/sahara/dunes.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <div class="zones" role="img" aria-label="Deux pochettes Musâfir (illustration)"><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/oasis.jpg" style="object-position:72% 50%" aria-hidden="true"><source src="photos/sahara/oasis.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/dunes.jpg" style="object-position:58% 50%" aria-hidden="true"><source src="photos/sahara/dunes.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
         <p class="note-img">Illustration · photos réelles à la réception du stock</p>
         <h3>Pack duo</h3>
         <p>Un pour vous, un pour un proche.</p>
@@ -390,7 +399,7 @@ footer{padding-bottom:96px}
         <a class="btn" href="#attente">Être prévenu du lancement</a>
       </article>
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Trois pochettes Musâfir (illustration)"><div class="sh"><video autoplay muted loop playsinline preload="metadata" poster="photos/sahara/dunes.jpg" style="object-position:58% 50%" aria-hidden="true"><source src="photos/sahara/dunes.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="metadata" poster="photos/sahara/coucher.jpg" style="object-position:50% 50%" aria-hidden="true"><source src="photos/sahara/coucher.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="metadata" poster="photos/sahara/oasis.jpg" style="object-position:72% 50%" aria-hidden="true"><source src="photos/sahara/oasis.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <div class="zones" role="img" aria-label="Trois pochettes Musâfir (illustration)"><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/dunes.jpg" style="object-position:58% 50%" aria-hidden="true"><source src="photos/sahara/dunes.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/coucher.jpg" style="object-position:50% 50%" aria-hidden="true"><source src="photos/sahara/coucher.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/oasis.jpg" style="object-position:72% 50%" aria-hidden="true"><source src="photos/sahara/oasis.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
         <p class="note-img">Illustration · photos réelles à la réception du stock</p>
         <h3>Pack trio</h3>
         <p>Trois tapis, livraison offerte.</p>
@@ -593,5 +602,16 @@ f.addEventListener('submit',async ev=>{
 })();
 </script>
 <a class="acces" href="#attente">Accès anticipé · dès 15,90 €</a>
+<script>
+/* Vidéos des cartes : lecture forcée, en boucle ; si le téléphone refuse (économie d'énergie), relance au premier toucher, sinon image fixe animée */
+(function(){var vs=[].slice.call(document.querySelectorAll('.zones video'));if(!vs.length)return;
+function fond(v){var d=v.parentNode;d.style.backgroundImage='url('+v.getAttribute('poster')+')';d.classList.add('fixe');v.classList.add('arret');}
+function go(v){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');var p=v.play();if(p&&p.catch)p.catch(function(){fond(v);});}
+function reprise(){vs.forEach(function(v){var d=v.parentNode;v.muted=true;var p=v.play();if(p&&p.then)p.then(function(){v.classList.remove('arret');d.classList.remove('fixe');}).catch(function(){});});}
+vs.forEach(function(v){v.addEventListener('ended',function(){v.currentTime=0;v.play();});
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)go(v);});},{rootMargin:'200px'}).observe(v);}else go(v);});
+['touchstart','touchend','click','scroll'].forEach(function(t){window.addEventListener(t,reprise,{passive:true,once:true});});
+})();
+</script>
 </body>
 </html>
