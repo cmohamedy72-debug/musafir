@@ -206,6 +206,20 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
 .zones{--z1:#EAD7B5;--z2:#CFDDC6;--z3:#F1CBAE;position:relative;display:flex;aspect-ratio:4/3;max-width:100%;border-radius:14px;overflow:hidden;margin-bottom:14px;border:2px solid var(--ink)}
 .zones>div{flex:1;position:relative;min-width:0;overflow:hidden}
 .zones>div+div{border-left:2px dashed rgba(43,29,20,.25)}
+.zones>div.sh{background:url(photos/sahara/ciel-jour.svg) center/cover}
+.zones>div.sh.aube{background-image:url(photos/sahara/ciel-aube.svg)}.zones>div.sh.soir{background-image:url(photos/sahara/ciel-soir.svg)}
+.zones>div.sh+div.sh{border-left:1.5px solid rgba(255,240,215,.45)}
+.zones .dn{position:absolute;left:0;bottom:0;width:200%;height:62%;background-repeat:repeat-x;background-size:50% 100%;animation:dune 60s linear infinite}
+.zones .dn.l{background-image:url(photos/sahara/dune-loin.svg);height:66%;opacity:.9;animation-duration:90s}
+.zones .dn.m{background-image:url(photos/sahara/dune-milieu.svg);height:58%;animation-duration:60s}
+.zones .dn.p{background-image:url(photos/sahara/dune-pres.svg);height:46%;animation-duration:38s}
+.zones .sable{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20% 70%,rgba(255,235,200,.8),transparent),radial-gradient(1px 1px at 60% 80%,rgba(255,235,200,.7),transparent),radial-gradient(1.5px 1.5px at 85% 65%,rgba(255,235,200,.6),transparent),radial-gradient(1px 1px at 40% 88%,rgba(255,235,200,.7),transparent);background-size:120px 90px;animation:sable 7s linear infinite;opacity:.8}
+@keyframes dune{to{transform:translateX(-50%)}}
+@keyframes sable{to{background-position:240px -30px}}
+.zones>div.sh img{mix-blend-mode:normal;z-index:2}
+.zones>div.sh img.roule{filter:drop-shadow(0 6px 8px rgba(60,25,5,.25))}
+.zones>div.sh img.deplie{filter:drop-shadow(0 8px 10px rgba(60,25,5,.25))}
+@media (prefers-reduced-motion:reduce){.zones .dn,.zones .sable{animation:none}}
 .zones img{position:absolute;top:6%;left:50%;height:88%;width:auto;max-width:none;mix-blend-mode:multiply;transform-origin:50% 3%;transform:translateX(-50%);animation:balance 3.4s ease-in-out infinite}
 .zones img.roule{animation:balance 3.4s ease-in-out infinite,vue1 8s ease-in-out infinite}
 .zones img.deplie{top:8%;width:84%;height:auto;max-height:84%;object-fit:contain;transform:translateX(-50%);transform-origin:50% 0;animation:vue2 8s ease-in-out infinite}
@@ -364,7 +378,7 @@ footer{padding-bottom:96px}
     <h2 class="sec-title">Choisissez votre tapis</h2>
     <div class="cards">
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Une pochette Musâfir (illustration)"><div style="background:var(--z1)"><img class="roule" src="photos/pochette-studio.jpg" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/tapis-deplie.jpg" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <div class="zones" role="img" aria-label="Une pochette Musâfir (illustration)"><div class="sh jour"><span class="dn l"></span><span class="dn m"></span><span class="dn p"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
         <p class="note-img">Illustration · photos réelles à la réception du stock</p>
         <h3>Musâfir Sahara</h3>
         <p>Le sable du désert, pour prier où que vous soyez.</p>
@@ -372,7 +386,7 @@ footer{padding-bottom:96px}
         <a class="btn" href="#attente">Être prévenu du lancement</a>
       </article>
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Deux pochettes Musâfir (illustration)"><div style="background:var(--z1)"><img class="roule" src="photos/pochette-studio.jpg" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/tapis-deplie.jpg" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div style="background:var(--z2)"><img class="roule" src="photos/pochette-studio.jpg" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/tapis-deplie.jpg" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <div class="zones" role="img" aria-label="Deux pochettes Musâfir (illustration)"><div class="sh jour"><span class="dn l"></span><span class="dn m"></span><span class="dn p"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh aube"><span class="dn l"></span><span class="dn m"></span><span class="dn p"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
         <p class="note-img">Illustration · photos réelles à la réception du stock</p>
         <h3>Pack duo</h3>
         <p>Un pour vous, un pour un proche.</p>
@@ -380,7 +394,7 @@ footer{padding-bottom:96px}
         <a class="btn" href="#attente">Être prévenu du lancement</a>
       </article>
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Trois pochettes Musâfir (illustration)"><div style="background:var(--z1)"><img class="roule" src="photos/pochette-studio.jpg" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/tapis-deplie.jpg" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div style="background:var(--z2)"><img class="roule" src="photos/pochette-studio.jpg" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/tapis-deplie.jpg" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div style="background:var(--z3)"><img class="roule" src="photos/pochette-studio.jpg" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/tapis-deplie.jpg" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <div class="zones" role="img" aria-label="Trois pochettes Musâfir (illustration)"><div class="sh jour"><span class="dn l"></span><span class="dn m"></span><span class="dn p"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh aube"><span class="dn l"></span><span class="dn m"></span><span class="dn p"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh soir"><span class="dn l"></span><span class="dn m"></span><span class="dn p"></span><span class="sable"></span><img class="roule" src="photos/sahara/pochette.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/sahara/tapis.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
         <p class="note-img">Illustration · photos réelles à la réception du stock</p>
         <h3>Pack trio</h3>
         <p>Trois tapis, livraison offerte.</p>
