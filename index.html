@@ -121,6 +121,8 @@ section{padding:64px 0}
 .offer.best{border:2px solid var(--ink)}
 .offer small{color:var(--mute);font-size:13px;letter-spacing:1px;text-transform:uppercase}
 .offer .price{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:44px;font-weight:700;margin:8px 0 2px}
+.offer .launch{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#2f7a3e;color:#fff;border-radius:99px;padding:4px 10px;margin-bottom:8px}
+.offer .after{font-size:13px;opacity:.75;margin:6px 0 4px;border-top:1px dashed currentColor;padding-top:6px}
 .offer .per{font-size:14px;color:var(--brown)}
 .offer ul{padding:0;list-style:none;margin:16px 0 22px;font-size:14px;color:var(--brown);flex:1}
 .offer ul li::before{content:"— ";color:var(--gold)}
@@ -313,7 +315,7 @@ footer{padding-bottom:96px}
       <p class="lead">Un tapis de prière fin, roulé dans une pochette qui s'accroche à votre sac, à votre ceinture ou à vos clés. Au bureau, en voyage, à la salle : l'heure de la prière ne vous prend plus de court.</p>
       <div class="chips"><span>≈ 91 g</span><span>Roulé 17,5 cm</span><span>Déplié 65 × 110 cm</span><span>Mousqueton</span></div>
       <div class="btns">
-        <a class="btn" href="#offres">Choisir mon pack · dès 15,90 €</a>
+        <a class="btn" href="#offres">Choisir mon pack · dès 20,90 € tout compris</a>
         <a class="btn ghost" href="#attente">Être prévenu du lancement</a>
       </div>
       <div class="trust">
@@ -412,29 +414,35 @@ footer{padding-bottom:96px}
 
 <section id="offres">
   <div class="wrap">
-    <span class="kick">Offres de lancement</span>
+    <span class="kick">Prix de lancement · 100 premiers tapis</span>
     <h2 class="sec-title">Choisissez la quantité</h2>
-    <p class="sec-sub">Un pour vous, un pour un proche, ou un de plus pour la maison.</p>
+    <p class="sec-sub">Le prix affiché est le prix total que vous payez, livraison comprise. Aucun frais ajouté au panier.</p>
     <div class="offers">
       <div class="offer">
+        <span class="launch">Prix de lancement</span>
         <small>Un tapis</small>
-        <div class="price">15,90 €</div>
-        <div class="per">plus 5 € de livraison</div>
+        <div class="price">20,90 €</div>
+        <div class="per">tout compris · 15,90 € + 5 € de livraison</div>
+        <div class="after">Après les 100 premiers : 24,90 € tout compris</div>
         <ul><li>Tapis Musâfir 65 × 110 cm</li><li>Pochette et mousqueton</li></ul>
         <a class="btn ghost" href="#attente">Être prévenu du lancement</a>
       </div>
       <div class="offer">
+        <span class="launch">Prix de lancement</span>
         <small>Le duo</small>
         <div class="price">34,90 €</div>
-        <div class="per">soit 17,45 € le tapis · livraison comprise</div>
+        <div class="per">tout compris · soit 17,45 € le tapis</div>
+        <div class="after">Après les 100 premiers : 39,90 € tout compris</div>
         <ul><li>Deux tapis</li><li>Un pour vous, un à offrir</li></ul>
         <a class="btn ghost" href="#attente">Être prévenu du lancement</a>
       </div>
       <div class="offer best">
         <span class="badge">MEILLEUR PRIX</span>
+        <span class="launch">Prix de lancement</span>
         <small>Le trio</small>
         <div class="price">42 €</div>
-        <div class="per">soit 14 € le tapis · livraison offerte</div>
+        <div class="per">tout compris · soit 14 € le tapis</div>
+        <div class="after">Après les 100 premiers : 49,90 € tout compris</div>
         <ul><li>Trois tapis</li><li>Livraison offerte</li></ul>
         <a class="btn" href="#attente">Être prévenu du lancement</a>
       </div>
@@ -601,7 +609,7 @@ f.addEventListener('submit',async ev=>{
 });
 })();
 </script>
-<a class="acces" href="#attente">Accès anticipé · dès 15,90 €</a>
+<a class="acces" href="#attente">Accès anticipé · dès 20,90 € tout compris</a>
 <script>
 /* Vidéos des cartes : lecture forcée, en boucle ; si le téléphone refuse (économie d'énergie), relance au premier toucher, sinon image fixe animée */
 (function(){var vs=[].slice.call(document.querySelectorAll('.zones video'));if(!vs.length)return;
