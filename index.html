@@ -274,7 +274,7 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
 .usage b{display:flex;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--sand);align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;margin-bottom:10px}
 .usage h3{font-size:22px}.usage p{margin:4px 0 0;color:var(--brown);font-size:15px}
 @media (max-width:760px){.usage{grid-template-columns:1fr}}
-.offer{position:relative}.offer-img{width:100%;height:220px!important;max-height:220px;aspect-ratio:auto;object-fit:contain;background:#fff;border-radius:14px;margin:6px 0 12px}.offer .badge{position:absolute;top:-13px;right:18px;background:var(--gold);color:#fff;font-weight:700;font-size:12px;letter-spacing:1px;border-radius:99px;padding:5px 12px}
+.offer{position:relative}.carte-img{display:block;width:100%;aspect-ratio:4/3;height:auto!important;object-fit:contain;background:#fff;border-radius:14px;border:2px solid var(--ink);margin-bottom:14px}.offer-img{width:100%;height:220px!important;max-height:220px;aspect-ratio:auto;object-fit:contain;background:#fff;border-radius:14px;margin:6px 0 12px}.offer .badge{position:absolute;top:-13px;right:18px;background:var(--gold);color:#fff;font-weight:700;font-size:12px;letter-spacing:1px;border-radius:99px;padding:5px 12px}
 .acces{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;display:block;text-align:center;background:var(--ink);color:var(--sand);text-decoration:none;font-weight:700;border-radius:16px;padding:16px;box-shadow:0 10px 30px #2b1d1455}
 @media (min-width:900px){.acces{left:auto;right:28px;width:300px}}
 footer{padding-bottom:96px}
@@ -344,7 +344,7 @@ footer{padding-bottom:96px}
       </div>
     </div>
     <div class="visual has-photo">
-      <img src="photos/reelles/hero-dune.jpg" alt="Pochette du tapis de prière Musâfir plantée dans une dune du Sahara au coucher du soleil" width="1189" height="1600" fetchpriority="high">
+      <img src="photos/scenes/hero-plie-rocher.jpg" alt="Tapis de prière Musâfir plié, rabat ouvert avec le logo, posé sur une pierre dans le sable" width="1024" height="1024" fetchpriority="high">
     </div>
   </div>
 </main>
@@ -384,9 +384,9 @@ footer{padding-bottom:96px}
     <span class="kick">En images</span>
     <h2 class="sec-title">Il vous accompagne <em>partout</em></h2>
     <div class="affiches">
-      <img src="photos/reelles/scene-trio-dunes.jpg" alt="Trois pochettes Musâfir dans les dunes du Sahara, dont deux dans leur sachet" loading="lazy">
-      <img src="photos/reelles/scene-duo-oasis.jpg" alt="Deux pochettes Musâfir avec mousqueton au bord d'une oasis" loading="lazy">
-      <img src="photos/reelles/scene-tapis-maison.jpg" alt="Tapis de prière Musâfir déplié sur un parquet, à la maison" loading="lazy">
+      <img src="photos/scenes/duo-sable.jpg" alt="Deux pochettes Musâfir avec leur mousqueton posées sur le sable" loading="lazy">
+      <img src="photos/scenes/plie-sable.jpg" alt="Tapis de prière Musâfir plié sur le sable, rabat ouvert avec le logo" loading="lazy">
+      <img src="photos/scenes/tapis-herbe.jpg" alt="Tapis de prière Musâfir déplié dans l'herbe d'une aire de repos" loading="lazy">
     </div>
   </div>
 </section>
@@ -418,21 +418,21 @@ footer{padding-bottom:96px}
     <h2 class="sec-title">Choisissez votre tapis</h2>
     <div class="cards">
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Une pochette Musâfir "><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/coucher.jpg" style="object-position:50% 50%;transform:scale(1.4) translateX(-13%)" aria-hidden="true"><source src="photos/sahara/coucher.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/reelles/pochette-detouree.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/reelles/tapis-detoure.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <img class="carte-img" src="photos/catalogue/pochette.jpg" alt="Une pochette Musâfir" loading="lazy" width="700" height="700">
         <h3>Musâfir Sahara</h3>
         <p>Le sable du désert, pour prier où que vous soyez.</p>
         <div class="tags"><span>Haut arrondi</span><span>Roulé 17,5 cm</span><span>Mousqueton inclus</span></div>
         <a class="btn" href="https://buy.stripe.com/aFa00k8ETgC33NU8fc2go04">Commander · 20,90 €</a>
       </article>
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Deux pochettes Musâfir "><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/oasis.jpg" style="object-position:72% 50%" aria-hidden="true"><source src="photos/sahara/oasis.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/reelles/pochette-detouree.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/reelles/tapis-detoure.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/dunes.jpg" style="object-position:58% 50%" aria-hidden="true"><source src="photos/sahara/dunes.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/reelles/pochette-detouree.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/reelles/tapis-detoure.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <img class="carte-img" src="photos/catalogue/duo.jpg" alt="Deux pochettes Musâfir" loading="lazy" width="700" height="700">
         <h3>Pack duo</h3>
         <p>Un pour vous, un pour un proche.</p>
         <div class="tags"><span>2 tapis</span><span>34,90 €</span><span>Livraison comprise</span></div>
         <a class="btn" href="https://buy.stripe.com/cNiaEYaN14Tl5W22US2go07">Commander · 34,90 €</a>
       </article>
       <article class="pcard">
-        <div class="zones" role="img" aria-label="Trois pochettes Musâfir "><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/dunes.jpg" style="object-position:58% 50%" aria-hidden="true"><source src="photos/sahara/dunes.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/reelles/pochette-detouree.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/reelles/tapis-detoure.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/coucher.jpg" style="object-position:50% 50%" aria-hidden="true"><source src="photos/sahara/coucher.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/reelles/pochette-detouree.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/reelles/tapis-detoure.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><div class="sh"><video autoplay muted loop playsinline preload="auto" poster="photos/sahara/oasis.jpg" style="object-position:72% 50%" aria-hidden="true"><source src="photos/sahara/oasis.mp4" type="video/mp4"></video><span class="voile"></span><span class="sable"></span><img class="roule" src="photos/reelles/pochette-detouree.png" alt="Tapis de prière Musâfir roulé dans sa pochette" loading="lazy"><img class="deplie" src="photos/reelles/tapis-detoure.png" alt="Tapis de prière Musâfir déplié" loading="lazy"></div><span class="soon">D'autres coloris bientôt</span><span class="mode">Roulé · déplié</span></div>
+        <img class="carte-img" src="photos/catalogue/trio.jpg" alt="Trois pochettes Musâfir" loading="lazy" width="700" height="700">
         <h3>Pack trio</h3>
         <p>Trois tapis, livraison offerte.</p>
         <div class="tags"><span>3 tapis</span><span>42 €</span><span>Livraison offerte</span></div>
