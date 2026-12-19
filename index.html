@@ -274,7 +274,7 @@ footer a{display:block;color:var(--mute);text-decoration:none;margin:0 0 6px}
 .usage b{display:flex;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--sand);align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;margin-bottom:10px}
 .usage h3{font-size:22px}.usage p{margin:4px 0 0;color:var(--brown);font-size:15px}
 @media (max-width:760px){.usage{grid-template-columns:1fr}}
-.offer{position:relative}.offer .badge{position:absolute;top:-13px;right:18px;background:var(--gold);color:#fff;font-weight:700;font-size:12px;letter-spacing:1px;border-radius:99px;padding:5px 12px}
+.offer{position:relative}.offer-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:14px;margin:6px 0 12px}.offer .badge{position:absolute;top:-13px;right:18px;background:var(--gold);color:#fff;font-weight:700;font-size:12px;letter-spacing:1px;border-radius:99px;padding:5px 12px}
 .acces{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;display:block;text-align:center;background:var(--ink);color:var(--sand);text-decoration:none;font-weight:700;border-radius:16px;padding:16px;box-shadow:0 10px 30px #2b1d1455}
 @media (min-width:900px){.acces{left:auto;right:28px;width:300px}}
 footer{padding-bottom:96px}
@@ -352,7 +352,7 @@ footer{padding-bottom:96px}
 <section id="produit">
   <div class="wrap">
     <div class="product">
-      <figure style="margin:0"><img src="photos/reelles/tapis-et-pochette.jpg" alt="Tapis de prière Musâfir déplié et sa pochette roulée avec mousqueton" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:22px"><div class="deplie-box"><img src="photos/reelles/tapis-deplie-sable.jpg" alt="Tapis de prière Musâfir déplié sur le sable, haut arrondi, 65 × 110 cm" loading="lazy"><p><b>Déplié</b>65 × 110 cm · haut arrondi<br>2 boutons pression pour le fermer</p></div></figure>
+      <figure style="margin:0"><img src="photos/catalogue/tapis-deplie.jpg" alt="Tapis de prière Musâfir déplié, rabat avec le logo et mousqueton" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:22px"><div class="deplie-box"><img src="photos/reelles/tapis-deplie-sable.jpg" alt="Tapis de prière Musâfir déplié sur le sable, haut arrondi, 65 × 110 cm" loading="lazy"><p><b>Déplié</b>65 × 110 cm · haut arrondi<br>2 boutons pression pour le fermer</p></div></figure>
       <div>
         <span class="kick">Le tapis</span>
         <h2 class="sec-title">Fin, léger, <em>toujours avec vous</em></h2>
@@ -371,16 +371,15 @@ footer{padding-bottom:96px}
 
 <section id="vrais-tapis" style="padding-top:0">
   <div class="wrap">
-    <span class="kick">Photos réelles</span>
-    <h2 class="sec-title">Les premiers tapis <em>sont prêts</em></h2>
-    <p class="sec-sub">Les 100 premiers tapis Musâfir sont fabriqués. Prochaine étape : leur voyage jusqu'en France. On vous montre chaque étape.</p>
+    <span class="kick">19 décembre 2026</span>
+    <h2 class="sec-title">Les 100 tapis <em>sont arrivés</em></h2>
+    <p class="sec-sub">Ils ont fait le voyage jusqu'en France. Comptés un par un, contrôlés, prêts à partir chez vous.</p>
     <div class="reels-grid">
-      <img src="photos/reelles/tapis-deplie.jpg" alt="Vrai tapis de prière Musâfir déplié, haut arrondi, rabat avec le logo Musâfir" loading="lazy" width="900" height="1200">
-      <img src="photos/reelles/trois-pochettes.jpg" alt="Trois vraies pochettes Musâfir roulées avec le logo, dans leur sachet" loading="lazy" width="900" height="1200">
-      <img src="photos/reelles/pochettes-sachets.jpg" alt="Vraies pochettes Musâfir, une ouverte avec son mousqueton argenté" loading="lazy" width="900" height="1200">
-      <img src="photos/reelles/pochette.jpg" alt="Vraie pochette Musâfir roulée avec son mousqueton" loading="lazy" width="1200" height="900">
+      <img src="photos/arrivee/les-100-tapis.jpg" alt="Les 100 pochettes Musâfir à leur arrivée en France" loading="lazy" width="900" height="1200">
+      <img src="photos/arrivee/pochette-main.jpg" alt="Pochette Musâfir tenue dans la main, logo et mousqueton" loading="lazy" width="900" height="1600">
+      <img src="photos/arrivee/cles-baguette.jpg" alt="Pochette Musâfir accrochée aux clés, en marchant" loading="lazy" width="900" height="1200">
+      <img src="photos/arrivee/trio-ordinateur.jpg" alt="Trois pochettes Musâfir posées sur un ordinateur portable" loading="lazy" width="900" height="1200">
     </div>
-    <p class="note">Photos réelles prises chez le fabricant, décembre 2026.</p>
   </div>
 </section>
 <style>.reels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.reels-grid img{width:100%;height:auto!important;max-height:none;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}@media(min-width:900px){.reels-grid{grid-template-columns:repeat(4,1fr)}}</style>
@@ -464,7 +463,7 @@ footer{padding-bottom:96px}
     <div class="offers">
       <div class="offer">
         <span class="launch">Prix de lancement</span>
-        <small>Un tapis</small>
+        <img class="offer-img" src="photos/catalogue/pochette.jpg" alt="Une pochette Musâfir" loading="lazy" width="700" height="700"><small>Un tapis</small>
         <div class="price">20,90 €</div>
         <div class="per">tout compris · 15,90 € + 5 € de livraison</div>
         <div class="after">Après les 100 premiers : 24,90 € tout compris</div>
@@ -473,7 +472,7 @@ footer{padding-bottom:96px}
       </div>
       <div class="offer">
         <span class="launch">Prix de lancement</span>
-        <small>Le duo</small>
+        <img class="offer-img" src="photos/catalogue/duo.jpg" alt="Deux pochettes Musâfir" loading="lazy" width="700" height="700"><small>Le duo</small>
         <div class="price">34,90 €</div>
         <div class="per">tout compris · soit 17,45 € le tapis</div>
         <div class="after">Après les 100 premiers : 39,90 € tout compris</div>
@@ -483,7 +482,7 @@ footer{padding-bottom:96px}
       <div class="offer best">
         <span class="badge">MEILLEUR PRIX</span>
         <span class="launch">Prix de lancement</span>
-        <small>Le trio</small>
+        <img class="offer-img" src="photos/catalogue/trio.jpg" alt="Trois pochettes Musâfir" loading="lazy" width="700" height="700"><small>Le trio</small>
         <div class="price">42 €</div>
         <div class="per">tout compris · soit 14 € le tapis</div>
         <div class="after">Après les 100 premiers : 49,90 € tout compris</div>
