@@ -429,7 +429,7 @@ footer{padding-bottom:96px}
           <label class="pack"><input type="radio" name="pack" value="54405882675466" data-img="trio"><span class="pk-tag">Meilleur prix</span><span class="pk-name">Le trio · 3 tapis</span><span class="pk-price">42 €</span><span class="pk-info">14 € le tapis · livraison offerte</span></label>
         </div>
         <div class="qty-row"><span class="buy-label" style="margin:0">Quantité</span><div class="qty"><button type="button" id="qMinus" aria-label="Moins">−</button><input id="qInput" type="number" min="1" max="20" value="1" aria-label="Quantité"><button type="button" id="qPlus" aria-label="Plus">+</button></div></div>
-        <a class="btn buy-btn" id="buyBtn" href="https://v7i7-0a7mvv-fk.myshopify.com/cart/add?id=54405882609930&quantity=1">Ajouter au panier</a>
+        <a class="btn buy-btn" id="buyBtn" href="https://boutique.musafirofficiel.com/cart/add?id=54405882609930&quantity=1">Ajouter au panier</a>
         <ul class="buy-trust">
           <li>Paiement sécurisé</li>
           <li>Livraison en France métropolitaine, avec numéro de suivi</li>
@@ -465,7 +465,7 @@ footer{padding-bottom:96px}
 .buy-feats div{background:var(--paper);border:1px solid var(--sand2);border-radius:14px;padding:14px;font-size:14px;color:var(--brown)}.buy-feats b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
 </style>
 <script>
-(function(){var b=document.getElementById('buyBtn'),im=document.getElementById('buyImg'),q=document.getElementById('qInput'),S='https://v7i7-0a7mvv-fk.myshopify.com';
+(function(){var b=document.getElementById('buyBtn'),im=document.getElementById('buyImg'),q=document.getElementById('qInput'),S='https://boutique.musafirofficiel.com';
 function cur(){return document.querySelector('.packs input:checked');}
 function up(){var n=Math.max(1,Math.min(20,parseInt(q.value)||1));q.value=n;b.href=S+'/cart/add?id='+cur().value+'&quantity='+n;}
 document.querySelectorAll('.packs input').forEach(function(r){r.addEventListener('change',function(){im.src='photos/catalogue/'+r.dataset.img+'.jpg';im.alt=r.closest('.pack').querySelector('.pk-name').textContent;up();});});
