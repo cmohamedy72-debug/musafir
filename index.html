@@ -528,15 +528,15 @@ im.src='photos/catalogue/'+r.dataset.img+'.jpg';im.alt=r.closest('.pack').queryS
     <div class="wait">
       <div>
         <img src="logo-blanc.png" alt="Musâfir" style="height:70px;width:auto;margin-bottom:14px">
-        <h2>Soyez prévenu le jour du lancement</h2>
-        <p>Laissez votre adresse : nous vous écrirons une seule fois, le jour où les tapis arrivent. Pas de message inutile.</p>
+        <h2>Restez informé des nouveautés</h2>
+        <p>Nouveaux coloris, retour en stock, offres : laissez votre adresse. Peu de messages, jamais de message inutile.</p>
       </div>
       <form id="wlf" novalidate>
         <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="email" name="email" placeholder="Votre adresse e-mail" required aria-label="Adresse e-mail">
-        <label><input type="checkbox" name="consent" required> J'accepte de recevoir un e-mail de Musâfir pour le lancement. Je peux me désinscrire à tout moment.</label>
-        <button type="submit">Me prévenir</button>
-        <p class="legal">Vos données servent uniquement à vous prévenir du lancement.</p>
+        <label><input type="checkbox" name="consent" required> J'accepte de recevoir les nouveautés de Musâfir par e-mail. Je peux me désinscrire à tout moment.</label>
+        <button type="submit">Je m'inscris</button>
+        <p class="legal">Vos données servent uniquement à vous envoyer les nouveautés Musâfir.</p>
       </form>
     </div>
   </div>
@@ -614,7 +614,7 @@ im.src='photos/catalogue/'+r.dataset.img+'.jpg';im.alt=r.closest('.pack').queryS
   <div class="wrap" style="margin-top:28px">
     <details class="legal"><summary>Mentions légales</summary><p>Musâfir, entreprise individuelle. Nom, numéro d'immatriculation, adresse et hébergeur seront précisés sur la page « Mentions légales » avant l'ouverture des ventes.</p></details>
     <details class="legal"><summary>Conditions générales de vente</summary><p>Les conditions de vente, la livraison et le droit de rétractation de 14 jours sont détaillées sur la page dédiée.</p></details>
-    <details class="legal"><summary>Confidentialité et cookies</summary><p>Le site ne dépose aucun cookie publicitaire. Les données de la liste d'attente servent uniquement à vous prévenir du lancement.</p></details>
+    <details class="legal"><summary>Confidentialité et cookies</summary><p>Le site ne dépose aucun cookie publicitaire. Les adresses e-mail laissées servent uniquement à envoyer les nouveautés Musâfir.</p></details>
     <p style="margin-top:20px">© 2026 Musâfir. Tous droits réservés.</p>
   </div>
 </footer>
@@ -651,5 +651,10 @@ vs.forEach(function(v){v.addEventListener('ended',function(){v.currentTime=0;v.p
 ['touchstart','touchend','click','scroll'].forEach(function(t){window.addEventListener(t,reprise,{passive:true,once:true});});
 })();
 </script>
+<div id="lb" class="lb" hidden><button class="lb-x" aria-label="Fermer">×</button><img id="lbImg" alt=""></div>
+<style>.zoomable{cursor:zoom-in}.lb{position:fixed;inset:0;z-index:9999;background:rgba(20,14,10,.92);display:flex;align-items:center;justify-content:center;padding:16px}.lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff}.lb-x{position:absolute;top:10px;right:14px;font-size:38px;line-height:1;color:#fff;background:none;border:0;cursor:pointer}</style>
+<script>(function(){var lb=document.getElementById('lb'),li=document.getElementById('lbImg');
+document.querySelectorAll('#produit img,#vrais-tapis img,#en-images img,#en-detail img,.buy-photo img,.has-photo img').forEach(function(i){i.classList.add('zoomable');i.addEventListener('click',function(){li.src=i.currentSrc||i.src;li.alt=i.alt;lb.hidden=false;});});
+function c(){lb.hidden=true;li.src='';}lb.addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();</script>
 </body>
 </html>
