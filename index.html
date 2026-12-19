@@ -633,7 +633,7 @@ f.addEventListener('submit',async ev=>{
   try{
     const r=await fetch('/api/attente',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,lang:lang,consent:true,site:f.elements.site.value})});
     if(!r.ok)throw new Error('http');
-    msg.textContent='Merci ! Vous serez informé dès l\'arrivée des tapis.';
+    msg.textContent='Merci ! Vous êtes bien inscrit.';
     f.reset();
   }catch(_){msg.textContent='Une erreur est survenue. Veuillez réessayer plus tard.'}
 });
