@@ -424,13 +424,14 @@ footer{padding-bottom:96px}
         <p class="buy-sub">65 × 110 cm déplié, 17,5 cm roulé, 91 g. Pochette et mousqueton inclus.</p>
         <p class="buy-label">Choisissez votre pack</p>
         <div class="packs" role="radiogroup" aria-label="Choisissez votre pack">
-          <label class="pack"><input type="radio" name="pack" value="https://buy.stripe.com/aFa00k8ETgC33NU8fc2go04" data-img="pochette" checked><span class="pk-name">1 tapis</span><span class="pk-price">20,90 €</span><span class="pk-info">15,90 € + 5 € de livraison</span></label>
-          <label class="pack"><input type="radio" name="pack" value="https://buy.stripe.com/cNiaEYaN14Tl5W22US2go07" data-img="duo"><span class="pk-name">Le duo · 2 tapis</span><span class="pk-price">34,90 €</span><span class="pk-info">17,45 € le tapis · livraison comprise</span></label>
-          <label class="pack"><input type="radio" name="pack" value="https://buy.stripe.com/4gM5kE1crclNdougLI2go09" data-img="trio"><span class="pk-tag">Meilleur prix</span><span class="pk-name">Le trio · 3 tapis</span><span class="pk-price">42 €</span><span class="pk-info">14 € le tapis · livraison offerte</span></label>
+          <label class="pack"><input type="radio" name="pack" value="54405882609930" data-img="pochette" checked><span class="pk-name">1 tapis</span><span class="pk-price">20,90 €</span><span class="pk-info">15,90 € + 5 € de livraison</span></label>
+          <label class="pack"><input type="radio" name="pack" value="54405882642698" data-img="duo"><span class="pk-name">Le duo · 2 tapis</span><span class="pk-price">34,90 €</span><span class="pk-info">17,45 € le tapis · livraison comprise</span></label>
+          <label class="pack"><input type="radio" name="pack" value="54405882675466" data-img="trio"><span class="pk-tag">Meilleur prix</span><span class="pk-name">Le trio · 3 tapis</span><span class="pk-price">42 €</span><span class="pk-info">14 € le tapis · livraison offerte</span></label>
         </div>
-        <a class="btn buy-btn" id="buyBtn" href="https://buy.stripe.com/aFa00k8ETgC33NU8fc2go04">Commander · 20,90 €</a>
+        <div class="qty-row"><span class="buy-label" style="margin:0">Quantité</span><div class="qty"><button type="button" id="qMinus" aria-label="Moins">−</button><input id="qInput" type="number" min="1" max="20" value="1" aria-label="Quantité"><button type="button" id="qPlus" aria-label="Plus">+</button></div></div>
+        <a class="btn buy-btn" id="buyBtn" href="https://v7i7-0a7mvv-fk.myshopify.com/cart/add?id=54405882609930&quantity=1">Ajouter au panier</a>
         <ul class="buy-trust">
-          <li>Paiement sécurisé par carte bancaire</li>
+          <li>Paiement sécurisé</li>
           <li>Livraison en France métropolitaine, avec numéro de suivi</li>
           <li>Expédié après contrôle de chaque tapis</li>
           <li>Retour possible sous 14 jours</li>
@@ -459,16 +460,16 @@ footer{padding-bottom:96px}
 .pk-tag{position:absolute;top:-11px;right:14px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px}
 .buy-btn{display:block;text-align:center;margin:18px 0 14px;font-size:18px;padding:16px}
 .buy-trust{list-style:none;padding:0;margin:0;font-size:14px;color:var(--brown)}.buy-trust li{padding:4px 0}.buy-trust li::before{content:"✓  ";color:#2f7a3e;font-weight:700}
-.buy-after{font-size:12.5px;opacity:.75;margin-top:10px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}.qty{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}.qty button{width:44px;height:44px;border:0;background:var(--paper);font-size:22px;cursor:pointer}.qty input{width:52px;text-align:center;border:0;font-size:18px;font-weight:700;background:var(--paper);-moz-appearance:textfield}.qty input::-webkit-inner-spin-button{-webkit-appearance:none}.buy-after{font-size:12.5px;opacity:.75;margin-top:10px}
 .buy-feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}@media(min-width:900px){.buy-feats{grid-template-columns:repeat(4,1fr)}}
 .buy-feats div{background:var(--paper);border:1px solid var(--sand2);border-radius:14px;padding:14px;font-size:14px;color:var(--brown)}.buy-feats b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
 </style>
 <script>
-(function(){var b=document.getElementById('buyBtn'),im=document.getElementById('buyImg');
-document.querySelectorAll('.packs input').forEach(function(r){r.addEventListener('change',function(){
-b.href=r.value;b.textContent='Commander · '+r.closest('.pack').querySelector('.pk-price').textContent;
-im.src='photos/catalogue/'+r.dataset.img+'.jpg';im.alt=r.closest('.pack').querySelector('.pk-name').textContent;});});})();
-</script>
+(function(){var b=document.getElementById('buyBtn'),im=document.getElementById('buyImg'),q=document.getElementById('qInput'),S='https://v7i7-0a7mvv-fk.myshopify.com';
+function cur(){return document.querySelector('.packs input:checked');}
+function up(){var n=Math.max(1,Math.min(20,parseInt(q.value)||1));q.value=n;b.href=S+'/cart/add?id='+cur().value+'&quantity='+n;}
+document.querySelectorAll('.packs input').forEach(function(r){r.addEventListener('change',function(){im.src='photos/catalogue/'+r.dataset.img+'.jpg';im.alt=r.closest('.pack').querySelector('.pk-name').textContent;up();});});
+document.getElementById('qMinus').onclick=function(){q.value=(parseInt(q.value)||1)-1;up();};document.getElementById('qPlus').onclick=function(){q.value=(parseInt(q.value)||1)+1;up();};q.addEventListener('input',up);})();</script>
 
 <section>
   <div class="wrap">
