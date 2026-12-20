@@ -379,6 +379,20 @@ footer{padding-bottom:96px}
 </section>
 <style>.arrivee-une{display:block;width:100%;max-width:420px;height:auto;margin:18px auto 0;border-radius:18px}.reels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.reels-grid img{width:100%;height:auto!important;max-height:none;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}@media(min-width:900px){.reels-grid{grid-template-columns:repeat(4,1fr)}}</style>
 
+<section id="trois-gestes" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">En 3 gestes</span>
+    <h2 class="sec-title">3 gestes et il est <em>sur vos clés</em></h2>
+    <p class="vit-sub">Déplié, plié, roulé, accroché : il se range en quelques secondes.</p>
+    <div class="vitrine">
+      <figure><img src="photos/studio/1-deplie.jpg" alt="Tapis de prière Musâfir déplié, 65 × 110 cm, haut arrondi" loading="lazy" width="1080" height="1350"><figcaption>1. Déplié</figcaption></figure>
+      <figure><img src="photos/studio/2-plie-en-3.jpg" alt="Tapis Musâfir plié en 3 dans la longueur, rabat et logo en bas" loading="lazy" width="1080" height="1350"><figcaption>2. Plié en 3</figcaption></figure>
+      <figure><img src="photos/studio/3-roule.jpg" alt="Tapis Musâfir roulé à partir du rabat avec le logo et les boutons pression" loading="lazy" width="1080" height="1350"><figcaption>3. Roulé</figcaption></figure>
+      <figure><img src="photos/studio/4-sur-vos-cles.jpg" alt="Tapis Musâfir roulé et fermé, accroché aux clés avec son mousqueton" loading="lazy" width="1080" height="1350"><figcaption>4. Sur vos clés</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="en-images" style="padding-top:0">
   <div class="wrap">
     <span class="kick">En images</span>
@@ -672,7 +686,7 @@ vs.forEach(function(v){v.addEventListener('ended',function(){v.currentTime=0;v.p
 <div id="lb" class="lb" hidden><button class="lb-x" aria-label="Fermer">×</button><img id="lbImg" alt=""></div>
 <style>.zoomable{cursor:zoom-in}.lb{position:fixed;inset:0;z-index:9999;background:rgba(20,14,10,.92);display:flex;align-items:center;justify-content:center;padding:16px}.lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff}.lb-x{position:absolute;top:10px;right:14px;font-size:38px;line-height:1;color:#fff;background:none;border:0;cursor:pointer}</style>
 <script>(function(){var lb=document.getElementById('lb'),li=document.getElementById('lbImg');
-document.querySelectorAll('#produit img,#vrais-tapis img,#en-images img,#en-detail img,.buy-photo img,.has-photo img').forEach(function(i){i.classList.add('zoomable');i.addEventListener('click',function(){li.src=i.currentSrc||i.src;li.alt=i.alt;lb.hidden=false;});});
+document.querySelectorAll('#produit img,#vrais-tapis img,#en-images img,#trois-gestes img,#en-detail img,.buy-photo img,.has-photo img').forEach(function(i){i.classList.add('zoomable');i.addEventListener('click',function(){li.src=i.currentSrc||i.src;li.alt=i.alt;lb.hidden=false;});});
 function c(){lb.hidden=true;li.src='';}lb.addEventListener('click',c);document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();</script>
 </body>
 </html>
