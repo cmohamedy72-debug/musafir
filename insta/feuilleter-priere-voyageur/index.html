@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La prière du voyageur — feuilleter l'extrait</title>
+<meta name="claude:search" content="Livre numérique à feuilleter : extrait du guide « La prière du voyageur selon le Coran et la Sounna ». On tourne les pages avec les grandes flèches, en glissant le doigt ou en touchant le coin, avec un bruit de papier ; une loupe permet de lire en grand et des miniatures permettent d'aller à une page. Ressemble à une liseuse ou à l'aperçu « feuilleter » d'une librairie en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16130f;--ink:#f1e8d6;--gold:#d9b46a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#2a231a 0%,var(--bg) 70%);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+header{text-align:center;padding:20px 16px 4px}
+h1{font:600 clamp(30px,6vw,46px)/1.05 "Cormorant Garamond",serif;margin:0;color:var(--gold)}
+header p{margin:6px 0 0;font-size:14px;opacity:.8}
+#wrap{position:relative;margin:16px auto 0}
+#stage{position:relative;margin:0 auto;perspective:2400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#book{position:absolute;inset:0;transition:transform .6s ease;transform-style:preserve-3d}
+.leaf{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.leaf.drag{transition:none}
+.leaf.peek{transition:transform .35s ease}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff center/cover no-repeat;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.face.back{transform:rotateY(180deg)}
+.face .sh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s}
+.front .sh{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%)}
+.back .sh{background:linear-gradient(270deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%)}
+.front:after{content:"";position:absolute;inset:0 auto 0 0;width:8%;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent);pointer-events:none}
+.back:after{content:"";position:absolute;inset:0 0 0 auto;width:8%;background:linear-gradient(270deg,rgba(0,0,0,.18),transparent);pointer-events:none}
+.front .corner{position:absolute;right:0;bottom:0;width:13%;aspect-ratio:1;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.08) 50%,#e9dfca 62%,#fff 100%);pointer-events:none}
+.blank{background:#faf6ee}
+.fin{background:#16130f;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9%}
+.fin b{font:600 1.5em/1.1 "Cormorant Garamond",serif;color:var(--gold)}
+.fin span{font-size:.72em;opacity:.85;margin-top:.8em;line-height:1.5}
+.fin i{display:block;width:30%;height:1px;background:var(--gold);margin:1em auto}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:50;width:56px;height:56px;border-radius:50%;padding:0;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#aprev{left:6px}#anext{right:6px}
+.mob{display:none}
+#navtop{display:none;gap:10px;justify-content:center;align-items:center;margin:16px 12px 0}
+@media (max-width:699px){.arrow{display:none}.mob{display:inline-flex;align-items:center}#navtop{display:flex}}
+button{font:600 15px Inter,sans-serif;color:var(--bg);background:var(--gold);border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button:disabled{opacity:.25;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);font-size:14px}
+nav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 12px 8px}
+#count{min-width:86px;text-align:center;font-size:14px;opacity:.85}
+.hint{text-align:center;font-size:13px;opacity:.65;margin:4px 16px 26px}
+#thumbs{display:none;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 14px;max-width:1100px;margin:0 auto}
+#thumbs.on{display:flex}
+#thumbs button{flex:none;width:64px;height:90px;padding:0;border-radius:4px;background:#fff center/cover;scroll-snap-align:center;border:2px solid transparent;position:relative}
+#thumbs button.cur{border-color:var(--gold)}
+#thumbs button span{position:absolute;bottom:-1px;left:0;right:0;background:rgba(22,19,15,.8);color:var(--ink);font-size:11px;border-radius:0 0 3px 3px}
+#loupe{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.96);display:none;flex-direction:column}
+#loupe.on{display:flex}
+#loupe .bar{display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;flex-wrap:wrap}
+#loupe .sc{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;text-align:center}
+#loupe img{display:block;margin:0 auto;background:#fff;max-width:none}
+@media (prefers-reduced-motion:reduce){.leaf,#book,.face .sh,.leaf.peek{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>La prière du voyageur</h1>
+  <p>Feuilletez un extrait du guide · 9 pages sur 24</p>
+</header>
+<div id="wrap">
+  <div id="stage" aria-label="Livre à feuilleter"><div id="book"></div></div>
+  <button id="aprev" class="arrow" aria-label="Page précédente">‹</button>
+  <button id="anext" class="arrow" aria-label="Page suivante">›</button>
+</div>
+<div id="navtop"><button id="bprev" class="mob" aria-label="Page précédente">‹ Précédente</button><span id="count2"></span><button id="bnext" class="mob" aria-label="Page suivante">Suivante ›</button></div>
+<nav>
+  <span id="count"></span>
+  <button id="zoom" class="ghost">Lire en grand</button>
+  <button id="tbtn" class="ghost" aria-expanded="false">Toutes les pages</button>
+  <button id="snd" class="ghost" aria-pressed="true">Son : activé</button>
+</nav>
+<div id="thumbs" role="list"></div>
+<p class="hint">Touchez les boutons, glissez la page avec le doigt, ou touchez le coin de la page.</p>
+<div id="loupe" role="dialog" aria-label="Lire la page en grand">
+  <div class="bar">
+    <button id="lprev" aria-label="Page précédente">‹</button>
+    <button id="lminus" class="ghost" aria-label="Réduire">−</button>
+    <button id="lplus" class="ghost" aria-label="Agrandir">+</button>
+    <button id="lnext" aria-label="Page suivante">›</button>
+    <button id="lclose">Fermer</button>
+  </div>
+  <div class="sc"><img id="limg" alt=""></div>
+</div>
+<script>
+{
+const PAGES = ["p-1.jpg","p-3.jpg","p-4.jpg","p-6.jpg","p-7.jpg","p-11.jpg","p-13.jpg","p-15.jpg","p-20.jpg","FIN"];
+const RATIO = 1242/875;
+const $ = id => document.getElementById(id);
+const stage = $("stage"), book = $("book"), wrap = $("wrap"), count = $("count");
+let leaves = [], flipped = 0, single = false, W = 0, H = 0;
+
+// ---------- construction ----------
+function face(src, cls){
+  const d = document.createElement("div"); d.className = "face " + cls;
+  if (src === "FIN") { d.classList.add("fin"); d.innerHTML = "<b>La suite vous attend</b><i></i><span>Istikhâra, regrouper les prières, ablutions et tayammum, prier dans le train et l'avion, questions fréquentes, lexique…<br><br>Le guide complet : 24 pages.</span>"; }
+  else if (src) d.style.backgroundImage = "url(" + src + ")"; else d.classList.add("blank");
+  if (cls === "front" && src) { const c = document.createElement("div"); c.className = "corner"; d.appendChild(c); }
+  const s = document.createElement("div"); s.className = "sh"; d.appendChild(s);
+  return d;
+}
+function build(){
+  single = innerWidth < 700;
+  const side = single ? 0 : 72;                              // place pour les flèches
+  const maxW = Math.min(innerWidth - 16 - side * 2, 1100), maxH = innerHeight - 200;
+  W = Math.max(150, Math.min(single ? maxW : maxW / 2, maxH / RATIO)); H = W * RATIO;
+  const bw = single ? W : W * 2;
+  stage.style.width = bw + "px"; stage.style.height = H + "px";
+  wrap.style.width = (bw + side * 2) + "px"; wrap.style.maxWidth = "100%";
+  book.innerHTML = ""; leaves = [];
+  const pairs = [];
+  if (single) PAGES.forEach(p => pairs.push([p, null]));
+  else for (let i = 0; i < PAGES.length; i += 2) pairs.push([PAGES[i], PAGES[i + 1] ?? null]);
+  pairs.forEach(([f, b]) => {
+    const l = document.createElement("div"); l.className = "leaf";
+    l.style.width = W + "px"; l.style.left = (single ? 0 : W) + "px";
+    l.append(face(f, "front"), face(b, "back")); book.appendChild(l); leaves.push(l);
+  });
+  flipped = Math.min(flipped, leaves.length);
+  thumbs(); layout();
+}
+function layout(){
+  leaves.forEach((l, i) => {
+    l.classList.remove("peek");
+    l.style.transform = `rotateY(${i < flipped ? -180 : 0}deg)`;
+    l.style.zIndex = i < flipped ? i + 1 : leaves.length * 2 - i;
+    l.style.opacity = single && i < flipped - 1 ? 0 : 1;
+    if (single && i === flipped - 1) setTimeout(() => { if (i === flipped - 1 && !drag) l.style.opacity = 0; }, 720);
+    l.querySelectorAll(".sh").forEach(s => s.style.opacity = 0);
+  });
+  book.style.transform = single ? "none" : `translateX(${flipped === 0 ? -W / 2 : flipped === leaves.length ? W / 2 : 0}px)`;
+  $("aprev").disabled = $("bprev").disabled = $("lprev").disabled = flipped === 0;
+  $("anext").disabled = $("bnext").disabled = $("lnext").disabled = flipped === leaves.length;
+  const total = PAGES.length;
+  count.textContent = single ? `${Math.min(flipped + 1, total)} / ${total}` : (flipped === 0 ? "Couverture" : `${Math.min(flipped * 2, total)} / ${total}`);
+  $("count2").textContent = count.textContent; count.style.display = single ? "none" : "";
+  document.querySelectorAll("#thumbs button").forEach((b, i) => b.classList.toggle("cur", i === currentPage()));
+}
+// page « principale » visible (pour la loupe et les miniatures)
+function currentPage(){ return single ? Math.min(flipped, PAGES.length - 1) : (flipped === 0 ? 0 : Math.min(flipped * 2 - 1, PAGES.length - 1)); }
+function pageToFlipped(p){ return single ? p : Math.ceil(p / 2); }
+
+// ---------- bruit de papier (fabriqué par le navigateur) ----------
+let ctx = null, sound = true;
+function rustle(){
+  if (!sound) return;
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    const t = ctx.currentTime, dur = 0.55, sr = ctx.sampleRate;
+    const buf = ctx.createBuffer(1, sr * dur, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) { const k = i / d.length; d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.02 ? 3 : 1) * Math.pow(Math.sin(Math.PI * Math.min(1, k * 1.15)), 0.8); }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.7;
+    bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(5200, t + dur * 0.6);
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 500;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.06); g.gain.setValueAtTime(0.22, t + 0.25); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(bp).connect(hp).connect(g).connect(ctx.destination); src.start(t);
+    const o = ctx.createOscillator(), og = ctx.createGain(); o.type = "sine";
+    o.frequency.setValueAtTime(140, t + dur * 0.8); o.frequency.exponentialRampToValueAtTime(60, t + dur);
+    og.gain.setValueAtTime(0.0001, t); og.gain.setValueAtTime(0.0001, t + dur * 0.8); og.gain.linearRampToValueAtTime(0.12, t + dur * 0.83); og.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.08);
+    o.connect(og).connect(ctx.destination); o.start(t + dur * 0.78); o.stop(t + dur + 0.1);
+  } catch (e) {}
+}
+function goTo(n, withSound = true){
+  n = Math.max(0, Math.min(leaves.length, n)); if (n === flipped) return;
+  flipped = n; layout(); if (withSound) rustle();
+}
+const go = d => goTo(flipped + d);
+
+// ---------- boutons ----------
+$("aprev").onclick = $("bprev").onclick = () => go(-1); $("anext").onclick = $("bnext").onclick = () => go(1);
+$("snd").onclick = e => { sound = !sound; e.target.textContent = sound ? "Son : activé" : "Son : coupé"; e.target.setAttribute("aria-pressed", sound); };
+$("tbtn").onclick = e => { const on = $("thumbs").classList.toggle("on"); e.target.setAttribute("aria-expanded", on); if (on) $("thumbs").querySelector(".cur")?.scrollIntoView({inline: "center", block: "nearest"}); };
+addEventListener("keydown", e => { if ($("loupe").classList.contains("on")) { if (e.key === "Escape") closeLoupe(); if (e.key === "ArrowRight") lgo(1); if (e.key === "ArrowLeft") lgo(-1); return; }
+  if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+
+function thumbs(){
+  const t = $("thumbs"); t.innerHTML = "";
+  PAGES.forEach((p, i) => {
+    const b = document.createElement("button"); b.setAttribute("role", "listitem"); b.setAttribute("aria-label", "Aller à la page " + (i + 1));
+    if (p === "FIN") b.style.background = "#16130f"; else b.style.backgroundImage = `url(${p})`;
+    const s = document.createElement("span"); s.textContent = i + 1; b.appendChild(s);
+    b.onclick = () => goTo(pageToFlipped(i)); t.appendChild(b);
+  });
+}
+
+// ---------- loupe : lire en grand, zoom libre, AUCUNE page ne tourne ----------
+let lp = 0, lz = 1;
+function showL(){
+  const p = PAGES[lp], img = $("limg");
+  if (p === "FIN") { lp = Math.max(0, lp - 1); return showL(); }
+  img.src = p; img.alt = "Page " + (lp + 1);
+  const base = Math.min(innerWidth - 16, (innerHeight - 80) / RATIO) ;
+  img.style.width = (base * lz) + "px";
+  $("lprev").disabled = lp === 0; $("lnext").disabled = lp >= PAGES.length - 2;
+}
+function openLoupe(p){ lp = p ?? currentPage(); lz = 1; $("loupe").classList.add("on"); showL(); }
+function closeLoupe(){ $("loupe").classList.remove("on"); goTo(pageToFlipped(lp), false); }
+function lgo(d){ const n = lp + d; if (n < 0 || n > PAGES.length - 2) return; lp = n; lz = 1; showL(); rustle(); }
+$("zoom").onclick = () => openLoupe();
+$("lclose").onclick = closeLoupe; $("lprev").onclick = () => lgo(-1); $("lnext").onclick = () => lgo(1);
+$("lplus").onclick = () => { lz = Math.min(3, lz + 0.5); showL(); };
+$("lminus").onclick = () => { lz = Math.max(1, lz - 0.5); showL(); };
+
+// ---------- gestes sur le livre ----------
+// règles reprises des liseuses pro : glissement court suffit (40 px) ou geste rapide,
+// toucher le coin tourne la page, double-toucher ouvre la loupe, 2 doigts = rien ne tourne
+const touches = new Set();
+let drag = null, lastTap = 0;
+const zoomed = () => window.visualViewport && visualViewport.scale > 1.05;
+function cancelDrag(){ if (!drag) return; if (drag.live) leaves[drag.idx]?.classList.remove("drag"); drag = null; layout(); }
+function sideOf(e){
+  const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const shift = new DOMMatrix(getComputedStyle(book).transform).m41, rel = x - shift;
+  // quelle page est touchée et à quelle position (0 = bord gauche de cette page, 1 = bord droit)
+  if (single) return { side: 1, px: rel / W, py: y / H };
+  return rel > W ? { side: 1, px: (rel - W) / W, py: y / H } : { side: -1, px: rel / W, py: y / H };
+}
+stage.addEventListener("pointerdown", e => {
+  touches.add(e.pointerId);
+  if (touches.size > 1 || zoomed()) { cancelDrag(); return; }
+  const s = sideOf(e);
+  drag = { s, x0: e.clientX, y0: e.clientY, t0: performance.now(), live: false, id: e.pointerId, dir: single ? 0 : s.side };
+});
+stage.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (touches.size > 1 || zoomed()) { cancelDrag(); return; }
+  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  if (!drag.live) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) { if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx) * 2) drag.scroll = true; return; }
+    if (drag.scroll) return;
+    if (!drag.dir) drag.dir = dx < 0 ? 1 : -1;
+    if ((drag.dir === 1 && dx > 0) || (drag.dir === -1 && dx < 0)) { drag.dir = dx < 0 ? 1 : -1; }
+    drag.idx = drag.dir === 1 ? flipped : flipped - 1;
+    if (!leaves[drag.idx]) { drag = null; return; }
+    drag.live = true; leaves[drag.idx].classList.remove("peek"); leaves[drag.idx].classList.add("drag"); leaves[drag.idx].style.opacity = 1;
+    try { stage.setPointerCapture(drag.id); } catch (_) {}
+  }
+  const span = single ? W * 0.9 : W * 1.4;
+  const a = drag.dir === 1 ? Math.max(-180, Math.min(0, dx / span * 180)) : Math.max(-180, Math.min(0, -180 + dx / span * 180));
+  const l = leaves[drag.idx]; l.style.transform = `rotateY(${a}deg)`; l.style.zIndex = leaves.length * 3;
+  const k = Math.sin(Math.abs(a) * Math.PI / 180); l.querySelectorAll(".sh").forEach(s => s.style.opacity = k);
+});
+function end(e){
+  touches.delete(e.pointerId);
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (!d.live) {
+    if (d.scroll) return;
+    const now = performance.now();
+    if (now - lastTap < 320) { lastTap = 0; openLoupe(); return; }       // double toucher = loupe
+    lastTap = now;
+    // un seul toucher : seulement dans le coin (bord extérieur de la page, 22 %)
+    const s = d.s, outer = s.side === 1 ? s.px > 0.78 : s.px < 0.22;
+    if (outer) setTimeout(() => { if (lastTap === now) go(single ? (s.px < 0.22 ? -1 : 1) : s.side); }, 330);
+    else if (single && s.px < 0.22) setTimeout(() => { if (lastTap === now) go(-1); }, 330);
+    return;
+  }
+  leaves[d.idx].classList.remove("drag");
+  const dx = e.clientX - d.x0, v = Math.abs(dx) / Math.max(1, performance.now() - d.t0);
+  const ok = Math.abs(dx) > 40 || v > 0.45;                         // court mais voulu, ou geste rapide
+  if (ok && ((d.dir === 1 && dx < 0) || (d.dir === -1 && dx > 0))) go(d.dir); else layout();
+}
+stage.addEventListener("pointerup", end);
+stage.addEventListener("pointercancel", e => { touches.delete(e.pointerId); cancelDrag(); });
+stage.addEventListener("touchstart", e => { if (e.touches.length > 1) cancelDrag(); }, { passive: true });
+
+// coin qui se soulève : au survol de la souris (ordinateur) et une fois au début (pour montrer qu'on peut tourner)
+function peek(on){
+  const l = leaves[flipped]; if (!l || drag) return;
+  l.classList.add("peek"); l.style.transform = `rotateY(${on ? -16 : 0}deg)`;
+}
+stage.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse" || drag) return;
+  const s = sideOf(e); peek(s.side === 1 && s.px > 0.8 && s.py > 0.6);
+});
+stage.addEventListener("pointerleave", () => { if (!drag) peek(false); });
+
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if ($("loupe").classList.contains("on")) showL(); }, 150); });
+PAGES.forEach(p => { if (p !== "FIN") { const i = new Image(); i.src = p; } });
+build();
+setTimeout(() => { peek(true); setTimeout(() => peek(false), 650); }, 900);
+}
+</script>
+</body>
+</html>
