@@ -146,26 +146,40 @@ function currentPage(){ return single ? Math.min(flipped, PAGES.length - 1) : (f
 function pageToFlipped(p){ return single ? p : Math.ceil(p / 2); }
 
 // ---------- bruit de papier (fabriqué par le navigateur) ----------
-let ctx = null, sound = true;
+let sound = true;
+// Son de page : fabriqué une fois en fichier WAV, joué comme un média (passe sur iPhone même en mode silencieux et dans WhatsApp)
+const SR = 22050;
+function makeWav(seed){
+  const dur = 0.55, n = Math.floor(SR * dur), d = new Float32Array(n);
+  let x = seed * 9301 + 49297; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+  let lp = 0, hp = 0, prev = 0;
+  for (let i = 0; i < n; i++) {
+    const k = i / n, env = Math.pow(Math.sin(Math.PI * Math.min(1, k * 1.15)), 0.8);
+    let w = (rnd() * 2 - 1) * (rnd() < 0.02 ? 3 : 1) * env;
+    lp += 0.45 * (w - lp); hp = 0.92 * (hp + lp - prev); prev = lp;   // garde le froissement (aigus), enlève le grave
+    d[i] = hp;
+  }
+  const fs = Math.floor(n * 0.8);                                    // petit « flap » à la fin
+  for (let i = 0; i < SR * 0.12 && fs + i < n; i++) { const t = i / SR; d[fs + i] += Math.sin(2 * Math.PI * (120 - 400 * t) * t) * Math.exp(-t * 30) * 0.35; }
+  let m = 0; for (const v of d) m = Math.max(m, Math.abs(v));
+  const buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, s) => [...s].forEach((c, j) => v.setUint8(o + j, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[i] / m * 0.6)) * 32767, true);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+const WAVS = [0, 1, 2, 3].map(makeWav);
+const players = WAVS.map(u => { const a = new Audio(u); a.preload = "auto"; a.setAttribute("playsinline", ""); return a; });
+let pi = 0, unlocked = false;
+function unlock(){                                                   // iPhone : il faut un premier toucher pour avoir le droit de jouer un son
+  if (unlocked) return; unlocked = true;
+  players.forEach(a => { a.muted = true; const p = a.play(); if (p) p.then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); });
+}
+addEventListener("pointerdown", unlock, { once: true, capture: true });
+addEventListener("touchstart", unlock, { once: true, capture: true, passive: true });
 function rustle(){
   if (!sound) return;
-  try {
-    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume();
-    const t = ctx.currentTime, dur = 0.55, sr = ctx.sampleRate;
-    const buf = ctx.createBuffer(1, sr * dur, sr), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) { const k = i / d.length; d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.02 ? 3 : 1) * Math.pow(Math.sin(Math.PI * Math.min(1, k * 1.15)), 0.8); }
-    const src = ctx.createBufferSource(); src.buffer = buf;
-    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.7;
-    bp.frequency.setValueAtTime(1800, t); bp.frequency.exponentialRampToValueAtTime(5200, t + dur * 0.6);
-    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 500;
-    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.06); g.gain.setValueAtTime(0.22, t + 0.25); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    src.connect(bp).connect(hp).connect(g).connect(ctx.destination); src.start(t);
-    const o = ctx.createOscillator(), og = ctx.createGain(); o.type = "sine";
-    o.frequency.setValueAtTime(140, t + dur * 0.8); o.frequency.exponentialRampToValueAtTime(60, t + dur);
-    og.gain.setValueAtTime(0.0001, t); og.gain.setValueAtTime(0.0001, t + dur * 0.8); og.gain.linearRampToValueAtTime(0.12, t + dur * 0.83); og.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.08);
-    o.connect(og).connect(ctx.destination); o.start(t + dur * 0.78); o.stop(t + dur + 0.1);
-  } catch (e) {}
+  try { const a = players[pi++ % players.length]; a.muted = false; a.currentTime = 0; const p = a.play(); if (p) p.catch(() => {}); } catch (e) {}
 }
 function goTo(n, withSound = true){
   n = Math.max(0, Math.min(leaves.length, n)); if (n === flipped) return;
